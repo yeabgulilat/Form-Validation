@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form page</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        line-height: 1.6;
+      }
+      .primary-text {
+        text-align: center;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #6cd4b8;
+      }
+      .form-container {
+        background: linear-gradient(135deg, #4c4cf8, #6cd4b8);
+        max-width: 800px;
+        padding: 1.8rem;
+        border-radius: 16px;
+        margin: 0 auto;
+      }
+      .gender-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 1rem;
+        border-radius: 16px;
+        background-color: #fff;
+      }
+
+      .input-group-text {
+        color: #000;
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+        padding: 8px 12px;
+        background-color: #ebe7e7;
+        /* display: inline-block; */
+      }
+      .input-file-group {
+        padding: 8px 12px;
+        background-color: #fff;
+      }
+
+      .flex-nowrap {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+
+      .form-control {
+        padding-left: 8px;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+        border: none;
+        outline: none;
+        flex: 1;
+        overflow-x: hidden;
+      }
+      /* textarea {
+
+      } */
+      .select-option {
+        display: flex;
+      }
+
+      .select-option .form-select {
+        flex: 1;
+        height: 1.9rem;
+        border-radius: 8px;
+        outline: none;
+        cursor: pointer;
+      }
+      .mb-3 {
+        display: flex;
+      }
+      .upload {
+        margin-bottom: 23px;
+      }
+      /* #inputGroupFile01 {
+        margin-bottom: 43px;
+      } */
+      .date-select {
+        padding-right: 1rem;
+      }
+      .text-area {
+        padding: 4rem 2rem;
+        display: grid;
+        align-items: center;
+      }
+      .btn {
+        margin-top: 1rem;
+        padding: 1rem 2rem;
+        color: #fff;
+        border-radius: 12px;
+        background: linear-gradient(135deg, red, blue);
+        cursor: pointer;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h1 class="primary-text">Registration Form</h1>
+      <div class="input-group flex-nowrap">
+        <span class="input-group-text" id="addon-wrapping">First Name</span>
+        <input
+          type="text"
+          id="firstName"
+          class="form-control"
+          onmouseout="mouseOut(this.id)"
+          onmouseover="mouseOver(this.id)"
+          onkeydown="writeData(this.id)"
+          placeholder="First Name"
+          aria-label="Username"
+          aria-describedby="addon-wrapping" />
+        <p id="firstName_error"></p>
+      </div>
+      <div class="input-group flex-nowrap">
+        <span class="input-group-text" id="addon-wrapping">Last Name</span>
+        <input
+          type="text"
+          id="lastName"
+          class="form-control"
+          onmouseout="mouseOut(this.id)"
+          onmouseover="mouseOver(this.id)"
+          onkeydown="writeData(this.id)"
+          placeholder="Last Name"
+          aria-label="Username"
+          aria-describedby="addon-wrapping" />
+        <p id="lastName_error"></p>
+      </div>
+      <div class="input-group flex-nowrap">
+        <span class="input-group-text" id="addon-wrapping">Email Address</span>
+        <input
+          id="email"
+          type="email"
+          class="form-control"
+          name="Email"
+          onmouseout="mouseOut(this.id)"
+          onmouseover="mouseOver(this.id)"
+          onkeydown="emailValidation(this.id)"
+          onkeyup="emailValidation(this.id)"
+          placeholder="Email Address"
+          aria-label="Username"
+          aria-describedby="addon-wrapping" />
+        <p id="email_error"></p>
+      </div>
+      <div class="input-group flex-nowrap">
+        <span class="input-group-text" id="addon-wrapping">Phone Number</span>
+        <input
+          id="tel"
+          type="text"
+          class="form-control"
+          onmouseout="mouseOut(this.id)"
+          onmouseover="mouseOver(this.id)"
+          onkeydown="phoneValidation(this.id)"
+          placeholder="+251 9..."
+          aria-label="Username"
+          aria-describedby="addon-wrapping" />
+        <p id="tel_error" class="tel_error"></p>
+      </div>
+      <!--radio button-->
+      <div class="gender-section">
+        <span class="input-group-text">Gender</span>
+        <div class="form-check form-check-inline">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="gender"
+            id="inlineRadio1"
+            value="Male" />
+          <label class="form-check-label" for="inlineRadio1">Male</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="gender"
+            id="inlineRadio2"
+            value="Female" />
+          <label class="form-check-label" for="inlineRadio2">Female</label>
+        </div>
+      </div>
+      <div class="input-group flex-nowrap">
+        <span class="input-group-text" id="addon-wrapping">Username</span>
+        <input
+          type="text"
+          id="username"
+          class="form-control"
+          onmouseout="mouseOut(this.id)"
+          onmouseover="mouseOver(this.id)"
+          placeholder="Username"
+          onkeydown="usernameValidation(this.id)"
+          aria-label="Username"
+          aria-describedby="addon-wrapping" />
+        <p id="username_error"></p>
+      </div>
+      <div class="input-group flex-nowrap">
+        <span class="input-group-text" id="addon-wrapping">Password</span>
+        <input
+          type="password"
+          id="password"
+          class="form-control"
+          onmouseout="mouseOut(this.id)"
+          onmouseover="mouseOver(this.id)"
+          onkeydown="passwordValidation(this.id)"
+          placeholder="password"
+          aria-label="Username"
+          aria-describedby="addon-wrapping" />
+        <p id="password_error"></p>
+      </div>
+      <div class="input-group flex-nowrap">
+        <span class="input-group-text" id="addon-wrapping"
+          >Confirm Password</span
+        >
+        <input
+          type="password"
+          id="confirmPassword"
+          class="form-control"
+          onmouseout="mouseOut(this.id)"
+          onmouseover="mouseOver(this.id)"
+          placeholder="Password"
+          aria-label="Username"
+          aria-describedby="addon-wrapping" />
+      </div>
+      <!--select option-->
+      <div class="select-option">
+        <select
+          class="form-select"
+          onmouseout="mouseOut(this.id)"
+          onmouseover="mouseOver(this.id)"
+          aria-label="Default select example">
+          <option selected>Select Your Country</option>
+          <option value="Etiopia">Ethiopia</option>
+          <option value="Ertria">Ertria</option>
+          <option value="Sudan">Sudan</option>
+        </select>
+      </div>
+      <br />
+      <div class="flex-nowrap">
+        <label class="input-group-text">Birth Date</label>
+        <input class="form-control" type="date" />
+      </div>
+
+      <!--file upload-->
+
+      <div class="input-group mb-3 upload">
+        <label class="input-group-text" for="inputGroupFile01">Upload</label>
+
+        <input
+          type="file"
+          onmouseout="mouseOut(this.id)"
+          onmouseover="mouseOver(this.id)"
+          class="form-control input-file-group"
+          id="inputGroupFile01" />
+      </div>
+      <!--text area-->
+      <div class="mb-3">
+        <label
+          for="exampleFormControlTextarea1"
+          class="form-label input-group-text text-area"
+          >Example textarea</label
+        >
+        <textarea
+          class="form-control"
+          placeholder="put message here..."
+          id="exampleFormControlTextarea1"
+          rows="3"></textarea>
+      </div>
+      <input type="checkbox" style="margin-top: 1rem" /><br />
+      <button class="btn" id="submitBtn">REGISTER</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
